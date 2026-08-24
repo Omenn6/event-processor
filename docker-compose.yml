@@ -1,0 +1,52 @@
+services:
+  postgres_db:
+    image: postgres:16-alpine
+    container_name: event_processor_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+      POSTGRES_DB: event_processor
+    ports:
+      - "5432:5432"
+    volumes:
+      - event-processor-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-event_processor}"]
+      interval: 3s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  migration-runner:
+    build: .
+    command: alembic upgrade head
+    environment:
+      DB_HOST: "postgres_db"
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASS: postgres_password
+      DB_NAME: event_processor
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+
+  event-processor:
+    build: .
+    container_name: event-processor
+    environment:
+      DB_HOST: "postgres_db"
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASS: postgres_password
+      DB_NAME: event_processor
+      ADVANTAGE_TOKEN: "your_secret_token_here"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+      migration-runner:
+        condition: service_completed_successfully
+
+volumes:
+  event-processor-data:

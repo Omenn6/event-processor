@@ -12,7 +12,7 @@ class BaseApiModel(BaseModel):
 
 class ClickRequest(BaseApiModel):
     clid: Annotated[str, StringConstraints(min_length=1, strip_whitespace=True)]
-    ad_id: int = Field(ge=1)
+    ad_id: int = Field(ge=0)
     click_spend: float= Field(ge=0.0)
     ts: datetime
 

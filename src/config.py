@@ -15,6 +15,8 @@ class Settings(BaseSettings):
 
     ADVANTAGE_TOKEN: str = "your_secret_token_here"
     ADVANTAGE_API_URL: str = "https://my.advantage.com/api/v3/click/"
+    ADVANTAGE_DEFAULT_CURRENCY: Literal["RUB", "USD", "EUR"] = "RUB"
+
 
     @property
     def DB_URL(self) -> str:

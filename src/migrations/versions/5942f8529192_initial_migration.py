@@ -5,17 +5,16 @@ Revises:
 Create Date: 2026-08-24 21:15:35.040078
 
 """
-from typing import Sequence, Union
+from collections.abc import Sequence
 
-from alembic import op
 import sqlalchemy as sa
-
+from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = '5942f8529192'
-down_revision: Union[str, None] = None
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | None = None
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
@@ -32,6 +31,7 @@ def upgrade() -> None:
     sa.Column('clid', sa.String(length=255), nullable=False),
     sa.Column('payout', sa.Float(), nullable=False),
     sa.Column('ts', sa.DateTime(timezone=True), nullable=False),
+    sa.Column('status', sa.Enum('PENDING_CLICK', 'READY_TO_SEND', 'SENT', native_enum=False, length=30), nullable=False, server_default='PENDING_CLICK'),
     sa.CheckConstraint('payout >= 0', name='check_payout_non_negative'),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('clid', 'ts', name='uq_payment_clid_ts')

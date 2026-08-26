@@ -1,9 +1,10 @@
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, DateTime, Float, String, UniqueConstraint
+from sqlalchemy import CheckConstraint, DateTime, Enum, Float, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from src.database import Base
+from src.statuses import EventStatus
 
 
 class ClicksOrm(Base):
@@ -26,6 +27,10 @@ class PaymentsOrm(Base):
     clid: Mapped[str] = mapped_column(String(255), index=True)
     payout: Mapped[float] = mapped_column(Float)
     ts: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    status: Mapped[EventStatus] = mapped_column(
+        Enum(EventStatus, native_enum=False, length=30),
+        default=EventStatus.PENDING_CLICK,
+    )
 
     __table_args__ = (
         UniqueConstraint("clid", "ts", name="uq_payment_clid_ts"),

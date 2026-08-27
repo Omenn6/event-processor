@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     DB_PASS: str
     DB_NAME: str
 
-    ADVANTAGE_TOKEN: str = "your_secret_token_here"
+    ADVANTAGE_TOKEN: str
     ADVANTAGE_API_URL: str = "https://my.advantage.com/api/v3/click/"
     ADVANTAGE_DEFAULT_CURRENCY: Literal["RUB", "USD", "EUR"] = "RUB"
 

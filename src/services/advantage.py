@@ -74,6 +74,7 @@ async def send_to_advantage_worker() -> None:
                                 payment.clid,
                                 payment.ts,
                             )
+                            await db.commit()
                             logger.info(f"Платеж {payment.clid} успешно доставлен.")
                         else:
                             raise httpx.HTTPStatusError(
@@ -81,8 +82,6 @@ async def send_to_advantage_worker() -> None:
                                 request=response.request,
                                 response=response,
                             )
-
-                    await db.commit()
 
                     attempt = 1
                     continue

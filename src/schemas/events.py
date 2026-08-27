@@ -29,5 +29,5 @@ class AdVantageRequest(BaseApiModel):
     click_spend: float= Field(ge=0.0)
     click_ts: datetime
     payment_ts: datetime
-    payout_currency: str = "RUB"
-    click_spend_currency: str = "RUB"
+    payout_currency: str
+    click_spend_currency: str

@@ -1,3 +1,5 @@
+from typing import Literal
+
 from src.models.events import ClicksOrm, PaymentsOrm
 from src.schemas.events import ClickRequest, PaymentRequest
 from src.statuses import EventStatus
@@ -22,10 +24,10 @@ class EventService:
         await self.db.commit()
         return pending_payments
 
-    async def process_payment(self, payment_data: PaymentRequest) -> ClicksOrm | None:
+    async def process_payment(self, payment_data: PaymentRequest) -> ClicksOrm | Literal["duplicate"] | None:
         is_new_payment = await self.db.payments.add_payment_if_not_exists(payment_data)
         if not is_new_payment:
-            return None
+            return "duplicate"
 
         current_payment = await self.db.payments.get_payment_by_clid_and_ts(
             payment_data.clid, payment_data.ts

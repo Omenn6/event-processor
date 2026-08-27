@@ -26,7 +26,20 @@ async def lifespan(app: FastAPI):
             pass
 
 
-app = FastAPI(lifespan=lifespan)
+tags_metadata = [
+    {
+        "name": "Events",
+        "description": "Эндпоинты для сбора и валидации сырых событий от внешних сервисов (ADs и Payment).",
+    },
+]
+
+app = FastAPI(
+    lifespan=lifespan,
+    title="Event Processor API",
+    description="Микросервис для надежного объединения данных о кликах и оплатах без дубликатов с гарантированной отправкой в AdVantage.",
+    version="1.0.0",
+    openapi_tags=tags_metadata,
+)
 
 app.include_router(events_router)
 
